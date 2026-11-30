@@ -14,6 +14,10 @@ from slowapi import _rate_limit_exceeded_handler
 from routes.tasks import router as tasks_router
 from graphql_schema import graphql_router
 
+from routes.projects import router as projects_router
+from routes.project_tasks import router as project_tasks_router
+from routes.comments import router as comments_router
+
 
 app = FastAPI()
 
@@ -35,6 +39,9 @@ app.include_router(auth_router)
 app.include_router(admin_router)
 app.include_router(tasks_router)
 app.include_router(graphql_router, prefix="/graphql")
+app.include_router(projects_router)
+app.include_router(project_tasks_router)
+app.include_router(comments_router)
 
 
 @app.get("/profile")
